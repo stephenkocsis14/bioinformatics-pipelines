@@ -1,0 +1,7 @@
+sample_id	group	replicate
+sample_A	control	1
+sample_B	control	2
+sample_C	control	3
+sample_D	treatment	1
+sample_E	treatment	2
+sample_F	treatment	3

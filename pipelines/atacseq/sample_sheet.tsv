@@ -1,0 +1,7 @@
+sample_id	group	replicate
+ATAC_ctrl_rep1	control	1
+ATAC_ctrl_rep2	control	2
+ATAC_ctrl_rep3	control	3
+ATAC_treat_rep1	treatment	1
+ATAC_treat_rep2	treatment	2
+ATAC_treat_rep3	treatment	3

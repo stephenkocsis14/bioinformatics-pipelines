@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# Bulk RNA-seq Pipeline Configuration
+
+# Project
+PROJECT_NAME="bulk_rnaseq"
+PROJECT_DIR="/path/to/project"
+PIPELINE_DIR="${PROJECT_DIR}/pipelines/bulk_rnaseq"
+LIB_DIR="${PROJECT_DIR}/lib"
+
+# Source shared libraries
+source "${LIB_DIR}/genome_refs.sh"
+source "${LIB_DIR}/utils.sh"
+
+# Genome
+GENOME="human"
+
+# Input
+FASTQ_DIR="${PROJECT_DIR}/fastq"
+SAMPLE_SHEET="${PIPELINE_DIR}/sample_sheet.tsv"
+SEQ_MODE="PE"
+
+# Output
+OUTPUT_DIR="${PIPELINE_DIR}/output"
+LOG_DIR="${OUTPUT_DIR}/logs"
+
+# Modules
+MOD_FASTQC="fastqc/0.12.1"
+MOD_TRIMMOMATIC="trimmomatic/0.39"
+MOD_STAR="STAR/2.7.11b"
+MOD_SAMTOOLS="samtools/1.19"
+MOD_SUBREAD="subread/2.0.6"
+MOD_MULTIQC="multiqc/1.14"
+MOD_R="R/4.3.2"
+
+# SLURM
+SLURM_PARTITION="compute"
+SLURM_ACCOUNT="default"
+SLURM_MAIL_USER=""
+
+# SLURM resources per step
+FASTQC_CPUS=4
+FASTQC_MEM="8G"
+FASTQC_TIME="02:00:00"
+TRIM_CPUS=8
+TRIM_MEM="16G"
+TRIM_TIME="04:00:00"
+ALIGN_CPUS=16
+ALIGN_MEM="48G"
+ALIGN_TIME="08:00:00"
+FC_CPUS=8
+FC_MEM="16G"
+FC_TIME="02:00:00"
+MULTIQC_CPUS=2
+MULTIQC_MEM="8G"
+MULTIQC_TIME="01:00:00"
+DE_CPUS=4
+DE_MEM="16G"
+DE_TIME="02:00:00"
+ENRICH_CPUS=4
+ENRICH_MEM="16G"
+ENRICH_TIME="02:00:00"
+VIS_CPUS=4
+VIS_MEM="16G"
+VIS_TIME="02:00:00"
+
+# Trimmomatic
+TRIM_ADAPTERS="TruSeq3-PE-2.fa"
+TRIM_LEADING=3
+TRIM_TRAILING=3
+TRIM_SLIDINGWINDOW="4:20"
+TRIM_MINLEN=36
+
+# STAR
+STAR_OUTSAMTYPE="BAM SortedByCoordinate"
+STAR_QUANT_MODE="GeneCounts"
+STAR_TWO_PASS="Basic"
+
+# featureCounts
+FC_STRAND=2   # 0=unstranded, 1=stranded, 2=reverse-stranded
+FC_FEATURE="exon"
+FC_ATTRIBUTE="gene_id"
+
+# DE Analysis
+DE_DESIGN_FORMULA="~ group"
+DE_CONTRAST_NAME="treatment_vs_control"
+DE_CONTRAST_NUMERATOR="treatment"
+DE_CONTRAST_DENOMINATOR="control"
+DE_PADJ_CUTOFF=0.05
+DE_LFC_CUTOFF=1.0
+
+# Enrichment
+ENRICH_PADJ_CUTOFF=0.05
+ENRICH_ONT="BP,MF,CC"
+GSEA_NPERM=10000
+
+# Visualization
+VOLCANO_TOP_N_GENES=20
+VOLCANO_PVAL_LINE=0.05
+VOLCANO_LFC_LINES="c(-1, 1)"
+HEATMAP_TOP_N_GENES=50
+HEATMAP_ANNOTATION_COLS="c('group')"
+HEATMAP_ANNOTATION_COLORS='list(group=c(control="#377EB8", treatment="#E41A1C"))'
+GROUP_COLORS='c("control"="#377EB8", "treatment"="#E41A1C")'
+PCA_NTOP=500

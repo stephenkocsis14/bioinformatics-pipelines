@@ -1,0 +1,7 @@
+sample_id	group	ip_or_input	control_sample_id	mark
+H3K4me3_rep1	treatment	IP	Input_rep1	H3K4me3
+H3K4me3_rep2	treatment	IP	Input_rep2	H3K4me3
+H3K4me3_rep3	control	IP	Input_rep3	H3K4me3
+Input_rep1	treatment	Input
+Input_rep2	treatment	Input
+Input_rep3	control	Input

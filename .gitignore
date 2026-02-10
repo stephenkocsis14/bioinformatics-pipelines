@@ -1,0 +1,78 @@
+# Output directories
+**/output/
+**/results/
+**/logs/
+
+# Sample lists (generated)
+**/sample_list.txt
+
+# SLURM logs
+*.out
+*.err
+slurm-*.out
+
+# Large data files
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.cram
+*.crai
+*.sam
+*.bed
+*.bedGraph
+*.bigWig
+*.bw
+*.vcf
+*.vcf.gz
+*.vcf.gz.tbi
+*.gvcf
+*.gvcf.gz
+*.bcf
+*.loom
+*.h5
+*.h5ad
+*.h5seurat
+*.rds
+*.RDS
+*.Rdata
+*.RData
+*.rda
+
+# Reference data
+refs/
+references/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.Rproj.user/
+.Rhistory
+.RData
+.Rproj
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+.venv/
+venv/
+
+# Config overrides (keep templates, ignore local configs with secrets)
+# Note: pipeline config.sh files ARE tracked; override files are not
+**/config_local.sh
+.claude/

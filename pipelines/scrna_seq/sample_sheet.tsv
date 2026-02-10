@@ -1,0 +1,5 @@
+sample_id	group	replicate
+sc_ctrl_rep1	control	1
+sc_ctrl_rep2	control	2
+sc_treat_rep1	treatment	1
+sc_treat_rep2	treatment	2

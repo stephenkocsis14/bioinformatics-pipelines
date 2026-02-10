@@ -1,0 +1,5 @@
+sample_id	group	RGID	RGSM	RGPL	RGLB	RGPU
+WGS_sample1	tumor	sample1.L001	WGS_sample1	ILLUMINA	lib1	HXXXXXX.1
+WGS_sample2	normal	sample2.L001	WGS_sample2	ILLUMINA	lib1	HXXXXXX.2
+WGS_sample3	tumor	sample3.L001	WGS_sample3	ILLUMINA	lib1	HXXXXXX.3
+WGS_sample4	normal	sample4.L001	WGS_sample4	ILLUMINA	lib1	HXXXXXX.4
